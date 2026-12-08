@@ -7,6 +7,15 @@
       "_framework-D_rUT4EX.js"
     ]
   },
+  "_createLucideIcon-BrNKFXBt.js": {
+    "file": "_next/static/chunks/createLucideIcon-BrNKFXBt.js",
+    "name": "createLucideIcon",
+    "imports": [
+      "_rolldown-runtime-C60lm6uB.js",
+      "_Icon-D0zGVybZ.js",
+      "_framework-D_rUT4EX.js"
+    ]
+  },
   "_framework-D_rUT4EX.js": {
     "file": "_next/static/chunks/framework-D_rUT4EX.js",
     "name": "framework",
@@ -18,14 +27,48 @@
     "file": "_next/static/chunks/rolldown-runtime-C60lm6uB.js",
     "name": "rolldown-runtime"
   },
+  "_use-preview-playback-eyDKqaXF.js": {
+    "file": "_next/static/chunks/use-preview-playback-eyDKqaXF.js",
+    "name": "use-preview-playback",
+    "imports": [
+      "_rolldown-runtime-C60lm6uB.js",
+      "_createLucideIcon-BrNKFXBt.js",
+      "_framework-D_rUT4EX.js"
+    ]
+  },
+  "components/chainswe-figure.tsx": {
+    "file": "_next/static/chunks/chainswe-figure-BfFue7vd.js",
+    "name": "chainswe-figure",
+    "src": "components/chainswe-figure.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-C60lm6uB.js",
+      "_use-preview-playback-eyDKqaXF.js",
+      "_framework-D_rUT4EX.js"
+    ],
+    "css": [
+      "_next/static/css/chainswe-figure.ZshyyUgX.css"
+    ]
+  },
+  "components/motion-preview.tsx": {
+    "file": "_next/static/chunks/motion-preview-DTAkA4cP.js",
+    "name": "motion-preview",
+    "src": "components/motion-preview.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-C60lm6uB.js",
+      "_use-preview-playback-eyDKqaXF.js",
+      "_framework-D_rUT4EX.js"
+    ]
+  },
   "components/portrait-gallery.tsx": {
-    "file": "_next/static/chunks/portrait-gallery-CWLBNgHI.js",
+    "file": "_next/static/chunks/portrait-gallery-B9VKKzqQ.js",
     "name": "portrait-gallery",
     "src": "components/portrait-gallery.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_Icon-D0zGVybZ.js",
+      "_createLucideIcon-BrNKFXBt.js",
       "_framework-D_rUT4EX.js"
     ],
     "css": [
@@ -33,7 +76,7 @@
     ]
   },
   "node_modules/vinext/dist/shims/internal/app-route-prefetch-policy.js": {
-    "file": "_next/static/chunks/app-route-prefetch-policy-CCo12h71.js",
+    "file": "_next/static/chunks/app-route-prefetch-policy-BmHz_7_6.js",
     "name": "app-route-prefetch-policy",
     "src": "node_modules/vinext/dist/shims/internal/app-route-prefetch-policy.js",
     "isDynamicEntry": true,
@@ -42,7 +85,7 @@
     ]
   },
   "node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "_next/static/chunks/layout-segment-context-BnOheBRR.js",
+    "file": "_next/static/chunks/layout-segment-context-D_19-DEY.js",
     "name": "layout-segment-context",
     "src": "node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
@@ -53,7 +96,7 @@
     ]
   },
   "node_modules/vinext/dist/shims/streamed-icons.js": {
-    "file": "_next/static/chunks/streamed-icons-BbokXyyW.js",
+    "file": "_next/static/chunks/streamed-icons-D-TahkkG.js",
     "name": "streamed-icons",
     "src": "node_modules/vinext/dist/shims/streamed-icons.js",
     "isDynamicEntry": true,
@@ -63,7 +106,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "_next/static/chunks/index-BFnAaPyi.js",
+    "file": "_next/static/chunks/index-BN9LxcxG.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,
@@ -77,7 +120,9 @@
       "node_modules/vinext/dist/shims/layout-segment-context.js",
       "_Icon-D0zGVybZ.js",
       "components/portrait-gallery.tsx",
-      "node_modules/vinext/dist/shims/streamed-icons.js"
+      "node_modules/vinext/dist/shims/streamed-icons.js",
+      "components/chainswe-figure.tsx",
+      "components/motion-preview.tsx"
     ]
   }
 }
