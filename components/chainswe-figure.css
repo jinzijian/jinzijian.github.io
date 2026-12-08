@@ -58,3 +58,26 @@
 .chainswe-source { padding-top: .65rem; margin-top: .7rem; border-top: 1px solid #d7e2e8; font-size: .8125rem; line-height: 1.5; color: var(--chart-muted); }
 .chainswe-source a { color: #245c98; text-decoration: underline; text-underline-offset: .15em; }
 @container (max-width: 27rem) { .chainswe-bar span { display: none; } }
+.chainswe-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  min-height: 2.125rem;
+  margin-left: .2rem;
+  border: none;
+  padding: .3rem .5rem;
+  background: transparent;
+  color: var(--primary);
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+.chainswe-play:focus-visible { outline: 2px solid var(--primary); }
+@media (prefers-reduced-motion: no-preference) {
+  .chainswe-bar { animation: reveal-rate .55s ease-out; }
+  @keyframes reveal-rate {
+    from { clip-path: inset(99% -.7rem 0); }
+    to { clip-path: inset(-1.5rem -.7rem 0); }
+  }
+}

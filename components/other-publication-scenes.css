@@ -1,0 +1,87 @@
+.other-publication-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  color: #283832;
+}
+.other-publication-scene text { fill: currentColor; }
+.other-publication-scene .ops-heading { font-size: 24px; font-weight: 620; letter-spacing: -.6px; }
+.other-publication-scene .ops-label { font-size: 21px; font-weight: 530; }
+.other-publication-scene .ops-note { font-size: 17px; fill: #58655d; }
+.other-publication-scene .ops-row-text { font-size: 19px; }
+.other-publication-scene .ops-value { font-size: 18px; font-variant-numeric: tabular-nums; }
+.other-publication-scene .ops-model { font-size: 28px; font-weight: 600; letter-spacing: -.6px; }
+.other-publication-scene .ops-image-label { font-size: 18px; font-weight: 650; }
+.other-publication-scene .ops-rule { font-family: ui-monospace, Menlo, monospace; font-size: 20px; fill: #685941; }
+.other-publication-scene .ops-tag { font-size: 18px; font-weight: 560; }
+
+.ops-oracle-gain {
+  stroke-dasharray: 1 1;
+  animation: ops-oracle-signal 5.8s ease-in-out infinite paused;
+}
+@keyframes ops-oracle-signal {
+  0%, 13%, 100% { stroke-dashoffset: 1; }
+  52%, 80% { stroke-dashoffset: 0; }
+}
+
+.ops-lita-call, .ops-lita-result {
+  fill: none;
+  opacity: 0;
+  stroke: #ad603b;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: .065 1.5;
+  animation: ops-send-call 7.2s linear infinite paused;
+}
+.ops-lita-result { stroke: #407361; animation-name: ops-send-result; }
+.ops-lita-choice { opacity: 0; animation: ops-tool-choice 7.2s linear infinite paused; }
+@keyframes ops-send-call {
+  0% { opacity: 0; stroke-dashoffset: .07; }
+  2% { opacity: 1; }
+  12% { opacity: 1; stroke-dashoffset: -.94; }
+  14%, 100% { opacity: 0; stroke-dashoffset: -1; }
+}
+@keyframes ops-send-result {
+  0%, 12% { opacity: 0; stroke-dashoffset: -.95; }
+  14% { opacity: 1; }
+  24% { opacity: 1; stroke-dashoffset: 0; }
+  26%, 100% { opacity: 0; stroke-dashoffset: .07; }
+}
+@keyframes ops-tool-choice {
+  0%, 7%, 27%, 100% { opacity: 0; }
+  11%, 19% { opacity: 1; }
+}
+
+.ops-cocot-hull { animation: ops-compare-hulls 5.4s ease-in-out infinite paused; }
+.ops-cocot-sail { animation: ops-compare-sails 5.4s ease-in-out infinite paused; }
+@keyframes ops-compare-hulls {
+  0%, 47%, 100% { opacity: .15; }
+  13%, 32% { opacity: 1; }
+}
+@keyframes ops-compare-sails {
+  0%, 40%, 100% { opacity: .28; }
+  56%, 85% { opacity: 1; }
+}
+
+.ops-forward { animation: ops-forward-pass 5.6s ease-in-out infinite paused; }
+.ops-backward { animation: ops-backward-pass 5.6s ease-in-out infinite paused; }
+.ops-slot-output { animation: ops-decode-tag 5.6s ease-in-out infinite paused; }
+@keyframes ops-forward-pass {
+  0%, 7%, 100% { transform: translateX(0); opacity: 1; }
+  18%, 23% { transform: translateX(127px); opacity: 1; }
+  36%, 83% { transform: translateX(254px); opacity: 1; }
+  90% { transform: translateX(254px); opacity: 0; }
+  91% { transform: translateX(0); opacity: 0; }
+}
+@keyframes ops-backward-pass {
+  0%, 36%, 100% { transform: translateX(0); opacity: 1; }
+  49%, 54% { transform: translateX(-127px); opacity: 1; }
+  67%, 83% { transform: translateX(-254px); opacity: 1; }
+  90% { transform: translateX(-254px); opacity: 0; }
+  91% { transform: translateX(0); opacity: 0; }
+}
+@keyframes ops-decode-tag {
+  0%, 63%, 100% { fill: #edf2ea; }
+  71%, 90% { fill: #c6ddc5; }
+}

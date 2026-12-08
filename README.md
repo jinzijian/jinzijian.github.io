@@ -21,6 +21,10 @@ npm run dev
 
 Build the GitHub Pages version with `npm run build:pages`. This sets `GITHUB_PAGES_BUILD=1`, enables static export, and excludes the Cloudflare runtime. The default `npm run build` retains compatibility with the private Sites preview.
 
+### Research animations
+
+The homepage serves the MP4 loops and WebP posters in `public/motion/`. To update a clip, edit its `components/*-scenes.tsx` and companion CSS, then run `node scripts/render-motion-previews.mjs <clip-name>` with Chrome and FFmpeg installed. Omit the clip name to render all previews. The renderer accepts `CHROME_BIN` and `FFMPEG_BIN` for custom executable paths.
+
 ## Deployment and rollback
 
 Run `npm run deploy:pages` to build and publish. The script uses a temporary checkout to update `gh-pages` while preserving its history. It does not force-push. Commit source edits on `master` before publishing, then push `master` to keep the source backed up.

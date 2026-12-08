@@ -5,6 +5,7 @@ import { PortraitGallery } from '@/components/portrait-gallery';
 import { AffiliationStrip } from '@/components/affiliation-strip';
 import { PostPreview } from '@/components/post-preview';
 import { ChainSweFigure } from '@/components/chainswe-figure';
+import { MotionPreview } from '@/components/motion-preview';
 
 const scholar = 'https://scholar.google.com/citations?user=cZu17HsAAAAJ&hl=en';
 const github = 'https://github.com/jinzijian';
@@ -15,25 +16,60 @@ const sweEditPaper = 'https://arxiv.org/abs/2604.26102';
 const sweEditCode = 'https://github.com/microsoft/SWE-Edit';
 
 const papers = [
-  { name: 'RepoLaunch',
-    figure: { image: '/research/repolaunch.webp', alt: 'The preparation, build, and management stages in RepoLaunch', url: 'https://arxiv.org/html/2603.05026v4#S1.F1', credit: 'Kenan Li et al.', license: 'CC BY 4.0' },
-    title: 'Automating Build & Test Pipeline of Code Repositories on Any Language and Any Platform', href: 'https://arxiv.org/abs/2603.05026', venue: 'NeurIPS 2026', category: 'Build & test' },
-  { name: 'The Last Human-Written Paper',
-    figure: { image: '/research/ara.webp', alt: 'A branching research process and its linear published account', url: 'https://arxiv.org/html/2604.24658v3#S1.F2', credit: 'Jiachen Liu et al.', license: 'CC0' },
-    title: 'Agent-Native Research Artifacts', href: 'https://arxiv.org/abs/2604.24658', venue: 'NeurIPS 2026', category: 'Research artifacts' },
-  { name: 'ChainSWE',
-    figure: { image: '/research/chainswe.webp', alt: 'Three ways to evaluate successive bug fixes in ChainSWE', url: 'https://arxiv.org/html/2607.02606v2#S4.F3', credit: 'Qirui Jin et al.', license: 'CC BY 4.0' },
-    title: 'Benchmarking Coding Agents on Multi-Bug Software Maintenance', description: 'What happens when a coding agent has to fix the next bug, and the one after that? Evaluating software maintenance as a continuous process.', authors: 'Qirui Jin, Lingching Tung, Kenan Li, et al.', href: chainSwePaper, venue: 'EMNLP 2026', category: 'Evaluation', date: 'Jul 2026' },
-  { name: 'SWE-Edit',
-    figure: { image: '/research/swe-edit.webp', alt: 'How the SWE-Edit agent delegates to its viewer and editor', url: 'https://arxiv.org/html/2604.26102v2#S1.F1', credit: 'Yikai Zhang et al.', license: 'CC BY 4.0' },
-    title: 'Rethinking Code Editing for Efficient SWE-Agent', description: 'Separating code inspection from editing, with an editor trained to choose how to make each change.', authors: 'Yikai Zhang, Jiaxin Pei, Kenan Li, et al.', href: sweEditPaper, code: sweEditCode, venue: 'EMNLP 2026', category: 'Agent systems', date: 'Apr 2026' },
-];
-
-const otherPapers = [
-  { title: 'ORACLE-SWE: Quantifying the Contribution of Oracle Information Signals on SWE Agents', venue: 'arXiv 2026', url: 'https://arxiv.org/abs/2604.07789' },
-  { title: 'Lita: Light Agent Uncovers the Agentic Coding Capabilities of LLMs', venue: 'arXiv 2025', url: 'https://arxiv.org/abs/2509.25873' },
-  { title: 'CoCoT: Contrastive Chain-of-Thought Prompting for Large Multimodal Models', venue: 'ICPR 2024', url: 'https://arxiv.org/abs/2401.02582' },
-  { title: 'Neuralizing Regular Expressions for Slot Filling', venue: 'EMNLP 2021 · Oral', url: 'https://aclanthology.org/2021.emnlp-main.747/' },
+  {
+    name: 'RepoLaunch', clip: 'repolaunch', venue: 'NeurIPS 2026', category: 'Build & test',
+    title: 'Automating Build and Management of Code Repositories across Languages and Platforms',
+    href: 'https://arxiv.org/abs/2603.05026',
+    caption: 'From repository dependencies to individual test outcomes.',
+    figure: { url: 'https://arxiv.org/html/2603.05026v4#S1.F1', credit: 'Kenan Li et al.', license: 'CC BY 4.0' },
+  },
+  {
+    name: 'The Last Human-Written Paper', clip: 'ara', venue: 'NeurIPS 2026', category: 'Research artifacts',
+    title: 'Agent-Native Research Artifacts', href: 'https://arxiv.org/abs/2604.24658',
+    caption: 'An exploration graph preserves a rejected branch and links a supported claim to evidence.',
+    figure: { url: 'https://arxiv.org/html/2604.24658v3#S1.F2', credit: 'Jiachen Liu et al.', license: 'CC0' },
+  },
+  {
+    name: 'ChainSWE', clip: 'chainswe', venue: 'EMNLP 2026', category: 'Evaluation', date: 'Jul 2026',
+    title: 'Benchmarking Coding Agents on Multi-Bug Software Maintenance', href: chainSwePaper,
+    dataUrl: 'https://arxiv.org/html/2607.02606v2#S5.T3',
+    caption: 'With their own prior fixes, models resolve 57.1%, 39.3%, then 27.7% of bugs in the baseline setting.',
+    description: 'What happens when a coding agent has to fix the next bug, and the one after that? Evaluating software maintenance as a continuous process.',
+    authors: 'Qirui Jin, Lingching Tung, Kenan Li, et al.',
+    figure: { url: 'https://arxiv.org/html/2607.02606v2#S4.F3', credit: 'Qirui Jin et al.', license: 'CC BY 4.0' },
+  },
+  {
+    name: 'SWE-Edit', clip: 'swe-edit', venue: 'EMNLP 2026', category: 'Agent systems', date: 'Apr 2026',
+    title: 'Rethinking Code Editing for Efficient SWE-Agent', href: sweEditPaper, code: sweEditCode,
+    caption: 'The Viewer returns relevant code. The main agent passes its edit plan to the Editor.',
+    description: 'Separating code inspection from editing, with an editor trained to choose how to make each change.',
+    authors: 'Yikai Zhang, Jiaxin Pei, Kenan Li, et al.',
+    figure: { url: 'https://arxiv.org/html/2604.26102v2#S1.F1', credit: 'Yikai Zhang et al.', license: 'CC BY 4.0' },
+  },
+  {
+    name: 'ORACLE-SWE', clip: 'oracle-swe', venue: 'arXiv 2026', category: 'Coding agents',
+    title: 'Quantifying the Contribution of Critical Information Signals on SWE Agents',
+    href: 'https://arxiv.org/abs/2604.07789',
+    dataUrl: 'https://arxiv.org/html/2604.07789v4#A8.T6',
+    caption: 'An oracle reproduction test raises reported bug-fix success from 23.2% to 67.3%.',
+  },
+  {
+    name: 'Lita', clip: 'lita', venue: 'arXiv 2025', category: 'Coding agents',
+    title: 'Light Agent Uncovers the Agentic Coding Capabilities of LLMs',
+    href: 'https://arxiv.org/abs/2509.25873',
+    caption: 'A model chooses an environment tool and uses the result to decide its next action.',
+  },
+  {
+    name: 'CoCoT', clip: 'cocot', venue: 'ICPR 2024', category: 'Multimodal reasoning',
+    title: 'Contrastive Chain-of-Thought Prompting for Large Multimodal Models with Multiple Image Inputs',
+    href: 'https://arxiv.org/abs/2401.02582',
+    caption: 'A paired-image example shows how shared and differing details guide an answer.',
+  },
+  {
+    name: 'Neuralizing Regular Expressions for Slot Filling', clip: 'slot-filling', venue: 'EMNLP 2021 · Oral',
+    href: 'https://aclanthology.org/2021.emnlp-main.747/',
+    caption: 'A rule-derived tagger reads an example utterance in both directions to label its slots.',
+  },
 ];
 
 const contacts = [
@@ -96,17 +132,21 @@ export default function Home() {
             <div className="publications">
               {papers.map(paper => (
                 <article className="publication" key={paper.href}>
-                  <a className="paper-figure" href={paper.figure.url} aria-label={`View original figure for ${paper.name}`}>
-                    <img src={paper.figure.image} alt={paper.figure.alt} loading="lazy" width={640} height={360} />
-                  </a>
+                  <MotionPreview clip={paper.clip} title={paper.name} caption={paper.caption} />
                   <div className="publication-copy">
-                    <div className="pub-meta"><span>{paper.venue}</span><small>{paper.category}{paper.date && <> · {paper.date}</>}</small></div>
+                    <div className="pub-meta">
+                      <span>{paper.venue}</span>
+                      {paper.category && <small>{paper.category}{paper.date && <> · {paper.date}</>}</small>}
+                    </div>
                     <h3><a href={paper.href}>{paper.name}</a></h3>
-                    <p className="pub-title">{paper.title}</p>
+                    {paper.title && <p className="pub-title">{paper.title}</p>}
                     {paper.description && <p className="pub-detail">{paper.description}</p>}
                     {paper.authors && <p className="pub-authors">{paper.authors} · Co-author <strong>Zijian Jin</strong></p>}
                     <div className="resource-links">
                       <a href={paper.href} aria-label={`${paper.name} paper`}>Paper</a>
+                      {paper.dataUrl && <a href={paper.dataUrl} aria-label={`Source data for ${paper.name}`}>Source data</a>}
+                      {paper.figure && <a href={paper.figure.url} aria-label={`Original figure for ${paper.name}`}>Original figure</a>}
+                      {paper.clip === 'chainswe' && <a href="#chainswe-results">Explore results</a>}
                       {paper.code && <a href={paper.code} aria-label={`${paper.name} code`}>Code</a>}
                     </div>
                   </div>
@@ -114,16 +154,11 @@ export default function Home() {
               ))}
             </div>
             <details className="figure-credits">
-              <summary>Figure credits</summary>
-              <ul>{papers.map(paper => <li key={paper.href}>
+              <summary>Original figure credits</summary>
+              <ul>{papers.map(paper => paper.figure && <li key={paper.href}>
                 <a href={paper.figure.url}>{paper.name}</a> · {paper.figure.credit} · <a href={paper.figure.license === 'CC0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : 'https://creativecommons.org/licenses/by/4.0/'}>{paper.figure.license}</a>
               </li>)}</ul>
             </details>
-            <ul className="other-papers" aria-label="Additional publications">
-              {otherPapers.map(paper => (
-                <li key={paper.url}><span>{paper.venue}</span><a href={paper.url}>{paper.title}</a></li>
-              ))}
-            </ul>
           </section>
 
           <section id="projects" className="section-block" aria-labelledby="projects-title">
@@ -134,10 +169,12 @@ export default function Home() {
             <div id="chainswe-results"><ChainSweFigure /></div>
             <div className="project-pair">
               <article>
+                <MotionPreview clip="refinejepa" title="RefineJEPA" caption="Two example states stop after different numbers of refinement steps." />
                 <h3>RefineJEPA</h3>
                 <p>A latent world model that learns when another refinement step is useful, allocating more computation to states that need it.</p>
               </article>
               <article>
+                <MotionPreview clip="swe-edit-project" title="SWE-Edit worked example" caption="A worked example follows a one-line change from inspection to patch." />
                 <h3><a href={sweEditCode}>SWE-Edit</a></h3>
                 <p>A framework for more efficient code editing. It separates inspecting code from making changes.</p>
                 <a className="repo-link" href={sweEditCode}>microsoft/SWE-Edit</a>

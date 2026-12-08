@@ -1,4 +1,8 @@
-import { useId } from 'react';
+'use client';
+
+import { Pause, Play } from 'lucide-react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { usePreviewPlayback } from '@/hooks/use-preview-playback';
 import './chainswe-figure.css';
 
 const modes = [
@@ -19,6 +23,22 @@ const maximum = ticks[0];
 
 export function ChainSweFigure() {
   const id = useId();
+  const plot = useRef<HTMLDivElement>(null);
+  const [selected, setSelected] = useState(0);
+  const { ready, shouldPlay, setOverride } = usePreviewPlayback(plot);
+
+  useEffect(() => {
+    if (!shouldPlay) return;
+    const timer = window.setInterval(() => {
+      setSelected(current => (current + 1) % experiments.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [shouldPlay]);
+
+  function selectConfiguration(index: number) {
+    setOverride(false);
+    setSelected(index);
+  }
   return (
     <figure className="chainswe-figure" aria-labelledby={id}>
       <figcaption className="chainswe-caption">
@@ -26,16 +46,21 @@ export function ChainSweFigure() {
         <p>How does a coding agent fare on its next bug when it inherits its own fixes?</p>
         <p>Rates average seven models over 97 three-bug chains. Each run starts a bug with verified prior patches, the agent’s own patches, or its patches and conversation history.</p>
       </figcaption>
-      <div className="chainswe-interactive">
+      <div className="chainswe-interactive" ref={plot}>
         <fieldset className="chainswe-setting">
           <legend>Context management</legend>
           <div className="chainswe-options">
             {experiments.map(({ configuration }, index) => (
               <label key={configuration}>
-                <input type="radio" name={`${id}-config`} value={configuration} defaultChecked={index === 0} />
+                <input type="radio" name={`${id}-config`} value={configuration} checked={index === selected} onClick={() => setOverride(false)} onChange={() => selectConfiguration(index)} />
                 <span>{configuration}</span>
               </label>
             ))}
+            {ready && <button type="button" className="chainswe-play" onClick={() => setOverride(!shouldPlay)}
+              aria-label={shouldPlay ? 'Pause cycling through configurations' : 'Play all configurations'}>
+              {shouldPlay ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
+              {shouldPlay ? 'Pause' : 'Play all'}
+            </button>}
           </div>
         </fieldset>
         <div className="chainswe-legend">
@@ -62,7 +87,7 @@ export function ChainSweFigure() {
               ))}
             </div>
             <div className="chainswe-x-axis" aria-hidden="true">{bugs.map(bug => <span key={bug}>{bug}</span>)}</div>
-            <details className="chainswe-values">
+            <details className="chainswe-values" onToggle={event => { if (event.currentTarget.open) setOverride(false); }}>
               <summary>View data</summary>
               <table>
                 <caption>{experiment.configuration} · Bugs resolved (%)</caption>

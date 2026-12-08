@@ -1,0 +1,77 @@
+.coding-agent-scene { width: 100%; height: auto; display: block; color: #253c43; }
+.coding-agent-scene text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.coding-agent-scene .cas-label { fill: #283e44; font-size: 20px; font-weight: 570; }
+.coding-agent-scene .cas-head { fill: #253c43; font-size: 23px; font-weight: 625; }
+.coding-agent-scene .cas-muted, .coding-agent-scene .cas-axis { fill: #4b6164; font-size: 18px; }
+.coding-agent-scene .cas-value { fill: #214f49; font-size: 23px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.cas-grid { fill: none; stroke: #cbd4ca; stroke-width: 1.25; }
+.cas-rate-trace { fill: none; stroke: #337466; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+/* The fill and moving point share a clock so no later result is drawn early. */
+.cas-chart-window { animation: cas-reveal-curve 5.8s ease-in-out infinite; }
+.cas-drawn-curve { animation: cas-reset-curve 5.8s ease-in-out infinite; }
+.cas-datum-1 { animation: cas-second-rate 5.8s ease-in-out infinite; }
+.cas-datum-2 { animation: cas-third-rate 5.8s ease-in-out infinite; }
+.cas-rate-cursor {
+  fill: #edbd95;
+  stroke: #b95a20;
+  stroke-width: 1.65;
+  transform: translate(103px, 80.09px);
+  animation: cas-bug-chain 5.8s ease-in-out infinite;
+}
+.cas-node { fill: #fffdf8; stroke: #4a6161; stroke-width: 1.5; }
+.cas-glyph, .cas-route, .cas-arrow { fill: none; stroke: #3d5d60; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.cas-packet { fill: #cf722e; }
+.cas-packet-read { transform: translate(126px, 155px); animation: cas-read-packet 5.2s linear infinite; }
+.cas-packet-write { transform: translate(340px, 77px); animation: cas-write-packet 5.2s linear infinite; }
+.coding-agent-scene .cas-mono, .coding-agent-scene .cas-code { fill: #273d42; font: 20px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.coding-agent-scene .cas-code { font-size: 21px; }
+.cas-original-file { animation: cas-before-state 5.6s ease-in-out infinite; }
+.cas-proposed-diff { animation: cas-diff-state 5.6s ease-in-out infinite; }
+.cas-updated-file { animation: cas-after-state 5.6s ease-in-out infinite; }
+.coding-agent-scene .cas-step-label { fill: #344b4c; font-size: 18px; font-weight: 550; }
+.cas-step { fill: #83978e; }
+.cas-step-0 { fill: #bb5c23; animation: cas-inspect-step 5.6s linear infinite; }
+.cas-step-1 { animation: cas-plan-step 5.6s linear infinite; }
+.cas-step-2 { animation: cas-apply-step 5.6s linear infinite; }
+
+@keyframes cas-reveal-curve {
+  0%, 15%, 95%, 100% { width: 0; }
+  36%, 51% { width: 180px; }
+  73%, 94% { width: 362px; }
+}
+@keyframes cas-reset-curve { 0%, 89%, 100% { opacity: 1; } 94%, 95% { opacity: 0; } }
+@keyframes cas-second-rate { 0%, 32%, 94%, 100% { opacity: 0; } 38%, 89% { opacity: 1; } }
+@keyframes cas-third-rate { 0%, 69%, 94%, 100% { opacity: 0; } 75%, 89% { opacity: 1; } }
+@keyframes cas-bug-chain {
+  0%, 15%, 100% { transform: translate(103px, 80.09px); opacity: 1; }
+  36%, 51% { transform: translate(283px, 117.47px); opacity: 1; }
+  73%, 89% { transform: translate(463px, 141.83px); opacity: 1; }
+  94% { transform: translate(463px, 141.83px); opacity: 0; }
+  95% { transform: translate(103px, 80.09px); opacity: 0; }
+}
+@keyframes cas-read-packet {
+  0%, 7% { transform: translate(126px, 155px); opacity: 1; }
+  16% { transform: translate(126px, 113px); }
+  35% { transform: translate(220px, 113px); }
+  43%, 47% { transform: translate(220px, 77px); opacity: 1; }
+  49%, 99% { transform: translate(220px, 77px); opacity: 0; }
+  100% { transform: translate(126px, 155px); opacity: 0; }
+}
+@keyframes cas-write-packet {
+  0%, 42% { transform: translate(340px, 77px); opacity: 0; }
+  48% { transform: translate(340px, 77px); opacity: 1; }
+  56% { transform: translate(340px, 113px); }
+  76% { transform: translate(434px, 113px); }
+  85%, 93% { transform: translate(434px, 155px); opacity: 1; }
+  98%, 100% { transform: translate(434px, 155px); opacity: 0; }
+}
+@keyframes cas-before-state { 0%, 27%, 100% { opacity: 1; } 31%, 97% { opacity: 0; } }
+@keyframes cas-diff-state { 0%, 28%, 64%, 100% { opacity: 0; } 32%, 60% { opacity: 1; } }
+@keyframes cas-after-state { 0%, 61%, 99%, 100% { opacity: 0; } 65%, 95% { opacity: 1; } }
+@keyframes cas-inspect-step { 0%, 28%, 100% { fill: #bb5c23; } 33%, 94% { fill: #83978e; } }
+@keyframes cas-plan-step { 0%, 28%, 63%, 100% { fill: #83978e; } 33%, 57% { fill: #bb5c23; } }
+@keyframes cas-apply-step { 0%, 57%, 100% { fill: #83978e; } 63%, 94% { fill: #bb5c23; } }
+@media (prefers-reduced-motion: reduce) {
+  .coding-agent-scene * { animation: none; }
+  .cas-original-file, .cas-updated-file { opacity: 0; }
+}

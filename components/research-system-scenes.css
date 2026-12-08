@@ -1,0 +1,133 @@
+.rss-scene {
+  --rss-ink: #273f4a;
+  --rss-rule: #94acae;
+  --rss-teal: #387e75;
+  --rss-orange: #b7683f;
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+  color: var(--rss-ink);
+}
+
+.rss-scene .rss-paper { fill: #fbfaf6; }
+.rss-ara .rss-paper { fill: #fbf9f5; }
+.rss-refinejepa .rss-paper { fill: #f6f9f6; }
+
+.rss-scene .rss-drawing {
+  stroke: var(--rss-ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.rss-scene .rss-guide {
+  fill: none;
+  stroke: var(--rss-rule);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+}
+
+.rss-scene .rss-dashed { stroke-dasharray: 4 5; }
+.rss-scene .rss-transfer { fill: var(--rss-orange); }
+.rss-scene .rss-stage-labels { fill: var(--rss-ink); font-size: 23px; font-weight: 600; letter-spacing: -.02em; }
+.rss-scene .rss-sub { fill: #4b626a; font-size: 20px; font-weight: 450; letter-spacing: 0; }
+
+.rss-scene .rss-draw {
+  stroke: var(--rss-teal);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  fill: none;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+
+/* All stages share one clock, so the test marks appear after compilation. */
+.rss-scene .rss-dependency { animation: rss-first-path 6s ease-in-out infinite; }
+.rss-scene .rss-transfer-first { animation: rss-pass-input 6s ease-in-out infinite; }
+.rss-scene .rss-build-layer { animation: rss-assemble 6s ease-in-out infinite; }
+.rss-scene .rss-transfer-second { animation: rss-pass-build 6s ease-in-out infinite; }
+.rss-scene .rss-result-marks { animation: rss-show-results 6s ease-in-out infinite; }
+
+@keyframes rss-first-path {
+  0% { stroke-dashoffset: 1; }
+  18%, 88% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 1; }
+}
+
+@keyframes rss-pass-input {
+  0%, 15% { opacity: 0; transform: translateX(0); }
+  18% { opacity: 1; }
+  34% { opacity: 1; transform: translateX(76px); }
+  37%, 100% { opacity: 0; transform: translateX(76px); }
+}
+
+@keyframes rss-assemble {
+  0%, 32% { transform: translateY(-7px); }
+  52%, 89% { transform: translateY(10px); }
+  100% { transform: translateY(-7px); }
+}
+
+@keyframes rss-pass-build {
+  0%, 53% { opacity: 0; transform: translateX(0); }
+  57% { opacity: 1; }
+  73% { opacity: 1; transform: translateX(68px); }
+  76%, 100% { opacity: 0; transform: translateX(68px); }
+}
+
+@keyframes rss-show-results {
+  0%, 70% { opacity: .4; }
+  79%, 94% { opacity: 1; }
+  100% { opacity: .4; }
+}
+
+.rss-scene .rss-dead-end { stroke: var(--rss-orange); animation: rss-trace-branch 7s ease-in-out infinite; }
+.rss-scene .rss-claim { animation: rss-trace-claim 7s ease-in-out infinite; }
+.rss-scene .rss-evidence { animation: rss-bind-evidence 7s ease-in-out infinite; }
+.rss-scene .rss-evidence-ink { animation: rss-show-results 7s ease-in-out infinite; }
+
+@keyframes rss-trace-branch {
+  0%, 4% { stroke-dashoffset: 1; }
+  26%, 90% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 1; }
+}
+
+@keyframes rss-trace-claim {
+  0%, 31% { stroke-dashoffset: 1; }
+  56%, 90% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 1; }
+}
+
+@keyframes rss-bind-evidence {
+  0%, 57% { stroke-dashoffset: 1; }
+  78%, 90% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 1; }
+}
+
+.rss-scene .rss-short-run { animation: rss-early-stop 6s linear infinite; }
+.rss-scene .rss-long-run { stroke: var(--rss-orange); animation: rss-extra-step 6s linear infinite; }
+.rss-scene .rss-latent-update {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rss-refine-state 6s ease-in-out infinite;
+}
+.rss-scene .rss-latent-update[data-later] { animation-delay: 1.3s; }
+
+@keyframes rss-early-stop {
+  0%, 6% { stroke-dashoffset: 1; }
+  42%, 89% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 1; }
+}
+
+@keyframes rss-extra-step {
+  0%, 6% { stroke-dashoffset: 1; }
+  42% { stroke-dashoffset: .5; }
+  76%, 89% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 1; }
+}
+
+@keyframes rss-refine-state {
+  0%, 20% { transform: rotate(-16deg) scale(.82); }
+  38%, 88% { transform: rotate(12deg) scale(1); }
+  100% { transform: rotate(-16deg) scale(.82); }
+}
