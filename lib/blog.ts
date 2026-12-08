@@ -1,6 +1,6 @@
 import data from './blog-posts.json';
 
-export type BlogPost = { slug: string; title: string; description: string; date: string; lang?: string; translationOf?: string; html: string };
+export type BlogPost = { slug: string; title: string; description: string; date: string; lang?: string; translationOf?: string; cover?: string; html: string };
 export const posts: BlogPost[] = data;
 export const originalPosts = posts.filter(post => !post.translationOf);
 export function translationsFor(post: BlogPost) {

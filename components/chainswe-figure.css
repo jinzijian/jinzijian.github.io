@@ -1,0 +1,60 @@
+.chainswe-figure {
+  --chart-ink: #21323e;
+  --chart-muted: #536770;
+  container-type: inline-size;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid #d7e2e8;
+  border-radius: .65rem;
+  background: #f6f9fb;
+  color: var(--chart-ink);
+}
+.chainswe-caption h3 { font-size: 1.35rem; }
+.chainswe-caption > p:first-of-type { margin-top: .3rem; font-size: 1.0625rem; color: var(--chart-ink); }
+.chainswe-caption > p + p { max-width: 65ch; margin-top: .45rem; color: var(--chart-muted); }
+.chainswe-interactive { margin-top: 1.15rem; }
+.chainswe-setting { margin: 0; padding: 0; min-width: 0; border: 0; }
+.chainswe-setting legend, .chainswe-unit { color: var(--chart-muted); font-size: .8125rem; font-weight: 600; }
+.chainswe-options, .chainswe-legend { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chainswe-options { margin-top: .3rem; }
+.chainswe-options label { cursor: pointer; position: relative; }
+.chainswe-options input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.chainswe-options span {
+  display: block;
+  border: 1px solid #c0d0d9;
+  border-radius: .35rem;
+  padding: .3rem .7rem;
+  background: #fff;
+  color: #344c5e;
+  font-size: .875rem;
+}
+.chainswe-options input:checked + span { border-color: #235688; background: #235688; color: #fff; }
+.chainswe-options input:focus-visible + span { outline: 2px solid #235688; outline-offset: 2px; }
+.chainswe-legend { gap: .3rem 1rem; margin: 1rem 0 .75rem; }
+.chainswe-legend > span { display: inline-flex; align-items: center; gap: .35rem; font-size: .8125rem; color: var(--chart-ink); }
+.chainswe-legend i { width: .65rem; height: .65rem; border-radius: 2px; }
+.chainswe-verified { background: #246b9e; }
+.chainswe-agent { background: #138078; }
+.chainswe-history { background: repeating-linear-gradient(-45deg, #587487 0 2px, #bed0da 2px 4px); }
+.chainswe-panel { display: none; }
+.chainswe-interactive:has(input[value='Baseline']:checked) [data-config='Baseline'],
+.chainswe-interactive:has(input[value='Summarize']:checked) [data-config='Summarize'],
+.chainswe-interactive:has(input[value='Sub-Agent']:checked) [data-config='Sub-Agent'] { display: block; }
+.chainswe-plot, .chainswe-x-axis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-left: 1.75rem; }
+.chainswe-plot { position: relative; height: clamp(8rem, 25cqi, 11rem); margin-top: .8rem; }
+.chainswe-gridline { position: absolute; width: 100%; border-bottom: 1px solid #cfdae0; }
+.chainswe-gridline span { position: absolute; top: 0; right: calc(100% + .45rem); transform: translateY(-50%); color: var(--chart-muted); font-size: .8125rem; line-height: 1; }
+.chainswe-group { display: flex; align-items: flex-end; justify-content: center; gap: clamp(2px, .7cqi, 6px); z-index: 1; }
+.chainswe-bar { position: relative; width: min(23%, 2.2rem); border-radius: 2px 2px 0 0; }
+.chainswe-bar span { position: absolute; left: 50%; bottom: calc(100% + 2px); transform: translateX(-50%); color: #2e4353; font-size: .8125rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.chainswe-x-axis { margin-top: .4rem; color: var(--chart-ink); font-size: .8125rem; text-align: center; }
+.chainswe-values { margin-top: .75rem; color: var(--chart-muted); font-size: .875rem; }
+.chainswe-values summary { cursor: pointer; width: fit-content; color: #245c98; }
+.chainswe-values summary:focus-visible { outline: 2px solid #245c98; outline-offset: 2px; }
+.chainswe-values table { width: 100%; margin-top: .5rem; border-collapse: collapse; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.chainswe-values caption { text-align: left; padding-block: .2rem; }
+.chainswe-values th, .chainswe-values td { padding: .25rem; border-bottom: 1px solid #d7e2e8; text-align: right; }
+.chainswe-values tr > :first-child { padding-left: 0; text-align: left; }
+.chainswe-source { padding-top: .65rem; margin-top: .7rem; border-top: 1px solid #d7e2e8; font-size: .8125rem; line-height: 1.5; color: var(--chart-muted); }
+.chainswe-source a { color: #245c98; text-decoration: underline; text-underline-offset: .15em; }
+@container (max-width: 27rem) { .chainswe-bar span { display: none; } }

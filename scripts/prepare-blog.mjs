@@ -27,7 +27,7 @@ export async function readPosts(directory) {
     if (data.translationOf !== undefined && (typeof data.translationOf !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(data.translationOf))) {
       throw new Error(`${filename}: translationOf must be the original article's slug`);
     }
-    posts.push({ slug, title: data.title.trim(), description: data.description.trim(), date, lang: typeof data.lang === 'string' ? data.lang : 'en', ...(data.translationOf ? { translationOf: data.translationOf } : {}), html: markdown.render(content) });
+    posts.push({ slug, title: data.title.trim(), description: data.description.trim(), date, lang: typeof data.lang === 'string' ? data.lang : 'en', ...(data.cover ? { cover: data.cover } : {}), ...(data.translationOf ? { translationOf: data.translationOf } : {}), html: markdown.render(content) });
   }
   const languages = new Set();
   for (const post of posts) {

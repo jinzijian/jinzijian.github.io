@@ -2,6 +2,7 @@
 title: "From Execution to Selection: Who Decides What Comes Next?"
 date: "2026-09-25"
 description: "Learn to Do, then Learn What to Do — reflections on proactive exploration, learning from experience, and research taste, informed by ChainSWE."
+cover: "/blog/from-execution-to-selection/cover.webp"
 lang: "en"
 draft: false
 ---
